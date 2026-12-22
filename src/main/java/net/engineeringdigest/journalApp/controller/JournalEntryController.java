@@ -1,17 +1,19 @@
-package net.enginerringdigest.journalApp.controller;
+package net.engineeringdigest.journalApp.controller;
 
-import net.enginerringdigest.journalApp.entity.JournalEntry;
+import net.engineeringdigest.journalApp.entity.JournalEntry;
+import net.engineeringdigest.journalApp.service.JournalEntryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/journal")
 public class JournalEntryController {
-    private Map<Long , JournalEntry> journalEntries = new HashMap<>();
+
+    @Autowired
+    private JournalEntryService journalEntryService;
+
     @GetMapping
     public List<JournalEntry> getAll(){
 return null;
@@ -19,6 +21,7 @@ return null;
 
     @PostMapping
     public boolean createEntry(@RequestBody JournalEntry myEntry){
+        journalEntryService.saveEntry(myEntry);
        return true;
     }
 
