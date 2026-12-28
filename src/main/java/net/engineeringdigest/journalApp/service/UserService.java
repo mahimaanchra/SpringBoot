@@ -2,7 +2,9 @@ package net.engineeringdigest.journalApp.service;
 
 import lombok.extern.slf4j.Slf4j;
 import net.engineeringdigest.journalApp.entity.JournalEntry;
+import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.repository.JournalEntryRepository;
+import net.engineeringdigest.journalApp.repository.UserRepository;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -13,29 +15,28 @@ import java.util.Optional;
 
 @Slf4j
 @Component
-public class JournalEntryService {
+public class UserService {
 
     @Autowired
-    private JournalEntryRepository journalEntryRepository;
+    private UserRepository userRepository;
 
-    public void saveEntry(JournalEntry journalEntry){
-        try {
-            journalEntry.setDate(LocalDateTime.now());
-            journalEntryRepository.save(journalEntry);
-        }catch (Exception e) {
-            log.error("Exception" , e);
-        }
+    public void saveEntry(User user){
+            userRepository.save(user);
     }
-    public List<JournalEntry> getAll(){
-        return journalEntryRepository.findAll();
+    public List<User> getAll(){
+        return userRepository.findAll();
     }
 
-public Optional<JournalEntry> findById(ObjectId id){
-        return journalEntryRepository.findById(id);
+public Optional<User> findById(ObjectId id){
+        return userRepository.findById(id);
 }
 
 public boolean deleteById(ObjectId id){
-        journalEntryRepository.deleteById(id);
+        userRepository.deleteById(id);
         return true;
 }
+public User findByUsername(String username){
+     return userRepository.findByUsername(username);
+}
+
 }
