@@ -32,6 +32,10 @@ public class JournalEntryService {
             log.error("Exception" , e);
         }
     }
+
+    public void saveEntry(JournalEntry journalEntry){
+       journalEntryRepository.save(journalEntry);
+    }
     public List<JournalEntry> getAll(){
         return journalEntryRepository.findAll();
     }
@@ -40,7 +44,10 @@ public Optional<JournalEntry> findById(ObjectId id){
         return journalEntryRepository.findById(id);
 }
 
-public boolean deleteById(ObjectId id){
+public boolean deleteById(ObjectId id , String username){
+        User user = userService.findByUsername(username);
+        user.getJournalEntries().removeIf(x -> x.getId().equals(id));
+        userService.saveEntry(user);
         journalEntryRepository.deleteById(id);
         return true;
 }
