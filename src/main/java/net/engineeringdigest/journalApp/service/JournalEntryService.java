@@ -29,10 +29,11 @@ public class JournalEntryService {
             User user = userService.findByUsername(username);
             journalEntry.setDate(LocalDateTime.now());
             JournalEntry saved = journalEntryRepository.save(journalEntry);
+            user.setUsername(null);
             user.getJournalEntries().add(saved);
             userService.saveEntry(user);
         }catch (Exception e) {
-            log.error("Exception" , e);
+            throw new RuntimeException("entry counld not be done in user", e);
         }
     }
 
