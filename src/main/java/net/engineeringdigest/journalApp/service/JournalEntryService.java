@@ -32,7 +32,7 @@ public class JournalEntryService {
             user.getJournalEntries().add(saved);
             userService.saveEntry(user);
         }catch (Exception e) {
-            throw new RuntimeException("entry counld not be done in user", e);
+            throw new RuntimeException("entry could not be done in user", e);
         }
     }
 
