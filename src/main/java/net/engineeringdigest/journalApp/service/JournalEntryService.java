@@ -29,7 +29,6 @@ public class JournalEntryService {
             User user = userService.findByUsername(username);
             journalEntry.setDate(LocalDateTime.now());
             JournalEntry saved = journalEntryRepository.save(journalEntry);
-            user.setUsername(null);
             user.getJournalEntries().add(saved);
             userService.saveEntry(user);
         }catch (Exception e) {
